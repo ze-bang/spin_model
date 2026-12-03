@@ -1,4 +1,4 @@
-"""Exporter to QED_Spin (T2), spin 1/2 only (docs/spec.md §8): the canonical terms as products for QED_Spin's public
+"""Exporter to QED_Spin, spin 1/2 only (docs/spec.md §8): the canonical terms as products for QED_Spin's public
 operator builder ``qed.Operator.product(num_sites, ops, sites, coeff)`` (ops over ``+ - z``, the last factor acting
 first, sites may repeat: QED_Spin applies the spin-1/2 algebra exactly), summed with ``+``. The constant is returned
 separately and added to QED_Spin's energies by the caller."""

@@ -1,4 +1,4 @@
-"""Cross-check of the reference ED against QED_Spin (T2) on every spin-1/2 example, and the spin-1 ring sequence.
+"""Cross-check of the reference ED against QED_Spin on every spin-1/2 example, and the spin-1 ring sequence.
 
     python validation/t2_gate.py ref --out DIR       # reference ED (numpy/scipy only)
     python validation/t2_gate.py t2 --out DIR        # QED_Spin ED of the exported models (needs `import qed`)

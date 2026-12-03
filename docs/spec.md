@@ -201,7 +201,7 @@ The certificate works in the local-z basis of each site.
 
 ## 8. Exporters
 
-`spin_model.qed_export` writes a finite spin-1/2 model for QED_Spin (T2). Every canonical product goes to QED_Spin's
+`spin_model.qed_export` writes a finite spin-1/2 model for QED_Spin. Every canonical product goes to QED_Spin's
 `qed.Operator.product(N, "+-z...", sites, c)`, and the products are summed. The constant is returned separately.
 
 ## 9. Example library (`spin_model.examples`)
