@@ -53,15 +53,26 @@ def load(path_or_doc, cluster: dict | None = None) -> Model:
 
 
 def commit() -> str:
-    """The spin_model commit: git in a checkout, else _build_info.json of a source freeze, else 'unknown'."""
+    """The spin_model commit: from _build_info.json of a source freeze; from the "commit:" line of VENDORED.txt when
+    another repository vendors this package (suffix " (vendored)"); from git when this is spin_model's own checkout;
+    else 'unknown'."""
     import subprocess
     here = Path(__file__).resolve().parent
     info = here / "_build_info.json"
     if info.exists():
         return json.loads(info.read_text()).get("commit", "unknown")
+    vend = here.parent / "VENDORED.txt"
+    if vend.exists():
+        for line in vend.read_text().splitlines():
+            if line.startswith("commit:"):
+                return line.split(":", 1)[1].strip() + " (vendored)"
+        return "unknown (vendored)"
     try:
-        out = subprocess.run(["git", "-C", str(here.parent), "rev-parse", "HEAD"], capture_output=True, text=True,
-                             timeout=10)
-        return out.stdout.strip() or "unknown"
+        def git(*a):
+            return subprocess.run(["git", "-C", str(here.parent), *a], capture_output=True, text=True,
+                                  timeout=10).stdout.strip()
+        if Path(git("rev-parse", "--show-toplevel") or "/nonexistent").resolve() != here.parent:
+            return "unknown"
+        return git("rev-parse", "HEAD") or "unknown"
     except Exception:
         return "unknown"
