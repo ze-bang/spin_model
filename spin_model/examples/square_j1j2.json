@@ -1,0 +1,7 @@
+{"format": "spin_model/1", "name": "square_j1j2", "energy_unit": "J1",
+ "description": "Spin-1/2 J1-J2 Heisenberg model on the square lattice: H = J1 sum_<ij> S_i . S_j + J2 sum_<<ij>> S_i . S_j, nearest (<ij>) and diagonal next-nearest (<<ij>>) neighbours, J1 = 1, J2 = 0.5; 4 x 4 torus.",
+ "lattice": {"vectors": [[1.0, 0.0], [0.0, 1.0]], "basis": [{"pos": [0.0, 0.0], "S": 0.5}]},
+ "cluster": {"L": [4, 4], "bc": "periodic"},
+ "bonds": {"J1": {"shell": 1}, "J2": {"shell": 2}},
+ "terms": [{"on": "J1", "exchange": 1.0}, {"on": "J2", "exchange": 0.5}],
+ "meta": {"params": {"J1": 1.0, "J2": 0.5}}}

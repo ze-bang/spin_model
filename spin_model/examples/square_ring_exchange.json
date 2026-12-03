@@ -1,0 +1,9 @@
+{"format": "spin_model/1", "name": "square_ring_exchange", "energy_unit": "J",
+ "description": "Spin-1/2 Heisenberg model with ring exchange on the square lattice: H = J sum_<ij> S_i . S_j + K sum_p (S^+_1 S^-_2 S^+_3 S^-_4 + S^-_1 S^+_2 S^-_3 S^+_4), p the square plaquettes with corners 1-2-3-4 in cyclic order, J = 1, K = -0.5 (K < 0 with J > 0 is sign-free on this bipartite lattice after rotating every other spin); 4 x 4 torus.",
+ "lattice": {"vectors": [[1.0, 0.0], [0.0, 1.0]], "basis": [{"pos": [0.0, 0.0], "S": 0.5}]},
+ "cluster": {"L": [4, 4], "bc": "periodic"},
+ "bonds": {"nn": {"shell": 1}},
+ "plaquettes": {"sq": [[0, [0, 0]], [0, [1, 0]], [0, [1, 1]], [0, [0, 1]]]},
+ "terms": [{"on": "nn", "exchange": 1.0},
+           {"on": "sq", "ops": [["Sp", 0], ["Sm", 1], ["Sp", 2], ["Sm", 3]], "c": -0.5, "hc": true}],
+ "meta": {"params": {"J": 1.0, "K": -0.5}}}

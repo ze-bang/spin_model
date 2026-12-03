@@ -1,0 +1,7 @@
+{"format": "spin_model/1", "name": "xxz_chain", "energy_unit": "J",
+ "description": "Spin-1/2 XXZ chain: H = J sum_i [S^x_i S^x_{i+1} + S^y_i S^y_{i+1} + Delta S^z_i S^z_{i+1}], J = 1 (energy unit), anisotropy Delta = 0.5; 16-site ring.",
+ "lattice": {"vectors": [[1.0]], "basis": [{"pos": [0.0], "S": 0.5}]},
+ "cluster": {"L": [16], "bc": "periodic"},
+ "bonds": {"nn": {"shell": 1}},
+ "terms": [{"on": "nn", "exchange": [1.0, 1.0, 0.5]}],
+ "meta": {"params": {"J": 1.0, "Delta": 0.5}}}

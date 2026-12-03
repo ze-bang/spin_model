@@ -1,0 +1,11 @@
+{"format": "spin_model/1", "name": "pyrochlore_xxz_local", "energy_unit": "Jzz",
+ "description": "Spin-1/2 XXZ model on the pyrochlore lattice in local frames (quantum spin ice): H = sum_<ij> [Jzz S^z_i S^z_j - Jpm (S^+_i S^-_j + S^-_i S^+_j)], with S^z along each site's local [111] axis (pointing out of the up tetrahedron); Jzz = 1, Jpm = 0.1, so the exchange matrix in the local frames is diag(-2 Jpm, -2 Jpm, Jzz). FCC primitive vectors (cubic lattice constant 1), 4-site tetrahedral basis; cluster: one conventional cubic cell (16 sites), periodic.",
+ "lattice": {"vectors": [[0.0, 0.5, 0.5], [0.5, 0.0, 0.5], [0.5, 0.5, 0.0]],
+             "basis": [{"pos": [0.0, 0.0, 0.0], "S": 0.5, "frame": {"z": [-1, -1, -1], "x": [1, 1, -2]}},
+                       {"pos": [0.0, 0.25, 0.25], "S": 0.5, "frame": {"z": [-1, 1, 1], "x": [1, -1, 2]}},
+                       {"pos": [0.25, 0.0, 0.25], "S": 0.5, "frame": {"z": [1, -1, 1], "x": [-1, 1, 2]}},
+                       {"pos": [0.25, 0.25, 0.0], "S": 0.5, "frame": {"z": [1, 1, -1], "x": [-1, -1, -2]}}]},
+ "cluster": {"supercell": [[-1, 1, 1], [1, -1, 1], [1, 1, -1]]},
+ "bonds": {"nn": {"shell": 1}},
+ "terms": [{"on": "nn", "exchange": [-0.2, -0.2, 1.0], "frame": "local"}],
+ "meta": {"params": {"Jzz": 1.0, "Jpm": 0.1}}}

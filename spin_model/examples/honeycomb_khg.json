@@ -1,0 +1,10 @@
+{"format": "spin_model/1", "name": "honeycomb_khg", "energy_unit": "|K|",
+ "description": "Spin-1/2 Kitaev-Heisenberg-Gamma model on the honeycomb lattice: on a bond of type gamma (x, y or z), H_ij = J S_i . S_j + K S^gamma_i S^gamma_j + Gamma (S^alpha_i S^beta_j + S^beta_i S^alpha_j), {alpha, beta} the two other axes; J = 0.1, K = -1, Gamma = 0.5 (units of |K|); 2 x 4 cells (16 sites), periodic. Total S^z is not conserved and H is complex in the S^z basis.",
+ "lattice": {"vectors": [[1.5, 0.8660254037844386], [0.0, 1.7320508075688772]],
+             "basis": [{"pos": [0.0, 0.0], "S": 0.5, "label": "A"}, {"pos": [1.0, 0.0], "S": 0.5, "label": "B"}]},
+ "cluster": {"L": [2, 4], "bc": "periodic"},
+ "bonds": {"x": {"pairs": [[0, 1, [-1, 1]]]}, "y": {"pairs": [[0, 1, [-1, 0]]]}, "z": {"pairs": [[0, 1, [0, 0]]]}},
+ "terms": [{"on": "x", "exchange": [[-0.9, 0.0, 0.0], [0.0, 0.1, 0.5], [0.0, 0.5, 0.1]]},
+           {"on": "y", "exchange": [[0.1, 0.0, 0.5], [0.0, -0.9, 0.0], [0.5, 0.0, 0.1]]},
+           {"on": "z", "exchange": [[0.1, 0.5, 0.0], [0.5, 0.1, 0.0], [0.0, 0.0, -0.9]]}],
+ "meta": {"params": {"J": 0.1, "K": -1.0, "Gamma": 0.5}}}

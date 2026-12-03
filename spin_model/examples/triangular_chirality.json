@@ -1,0 +1,8 @@
+{"format": "spin_model/1", "name": "triangular_chirality", "energy_unit": "J",
+ "description": "Spin-1/2 Heisenberg model with scalar chirality on the triangular lattice: H = J sum_<ij> S_i . S_j + Jchi sum_triangles S_i . (S_j x S_k), each triangle (up and down) written counter-clockwise i -> j -> k, J = 1, Jchi = 0.2; 4 x 3 torus (12 sites). Breaks time reversal (complex H); keeps full spin rotation symmetry.",
+ "lattice": {"vectors": [[0.8660254037844386, 0.5], [0.0, 1.0]], "basis": [{"pos": [0.0, 0.0], "S": 0.5}]},
+ "cluster": {"L": [4, 3], "bc": "periodic"},
+ "bonds": {"nn": {"shell": 1}},
+ "plaquettes": {"up": [[0, [0, 0]], [0, [1, 0]], [0, [0, 1]]], "down": [[0, [1, 0]], [0, [1, 1]], [0, [0, 1]]]},
+ "terms": [{"on": "nn", "exchange": 1.0}, {"on": "up", "chirality": 0.2}, {"on": "down", "chirality": 0.2}],
+ "meta": {"params": {"J": 1.0, "Jchi": 0.2}}}

@@ -1,0 +1,7 @@
+{"format": "spin_model/1", "name": "xxz_chain_field", "energy_unit": "J",
+ "description": "Spin-1/2 Heisenberg chain in a field along the spin z axis: H = J sum_i S_i . S_{i+1} - h sum_i S^z_i, J = 1, h = 0.3 (field in energy units, g mu_B B); total S^z is conserved; 16-site ring.",
+ "lattice": {"vectors": [[1.0]], "basis": [{"pos": [0.0], "S": 0.5}]},
+ "cluster": {"L": [16], "bc": "periodic"},
+ "bonds": {"nn": {"shell": 1}},
+ "terms": [{"on": "nn", "exchange": 1.0}, {"on": "sites", "field": [0.0, 0.0, -0.3]}],
+ "meta": {"params": {"J": 1.0, "h": 0.3}}}

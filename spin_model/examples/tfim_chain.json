@@ -1,0 +1,7 @@
+{"format": "spin_model/1", "name": "tfim_chain", "energy_unit": "J",
+ "description": "Spin-1/2 Ising chain in a field across the spin axis (transverse field): H = -J sum_i S^z_i S^z_{i+1} - h sum_i S^x_i, J = 1, h = 0.5 (in Pauli matrices -(J/4) sigma^z sigma^z - (h/2) sigma^x, critical at h = J/2); total S^z is not conserved; 16-site ring.",
+ "lattice": {"vectors": [[1.0]], "basis": [{"pos": [0.0], "S": 0.5}]},
+ "cluster": {"L": [16], "bc": "periodic"},
+ "bonds": {"nn": {"shell": 1}},
+ "terms": [{"on": "nn", "exchange": [0.0, 0.0, -1.0]}, {"on": "sites", "field": [-0.5, 0.0, 0.0]}],
+ "meta": {"params": {"J": 1.0, "h": 0.5}}}

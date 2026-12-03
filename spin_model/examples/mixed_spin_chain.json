@@ -1,0 +1,7 @@
+{"format": "spin_model/1", "name": "mixed_spin_chain", "energy_unit": "J",
+ "description": "Alternating spin-1/2 / spin-1 Heisenberg chain (a ferrimagnet): H = J sum_<ij> S_i . S_j over nearest neighbours, S = 1/2 on basis site A and S = 1 on basis site B, J = 1; 6 cells (12 sites), periodic.",
+ "lattice": {"vectors": [[1.0]], "basis": [{"pos": [0.0], "S": 0.5, "label": "A"}, {"pos": [0.5], "S": 1, "label": "B"}]},
+ "cluster": {"L": [6], "bc": "periodic"},
+ "bonds": {"nn": {"shell": 1}},
+ "terms": [{"on": "nn", "exchange": 1.0}],
+ "meta": {"params": {"J": 1.0}}}

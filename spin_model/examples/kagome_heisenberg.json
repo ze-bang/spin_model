@@ -1,0 +1,8 @@
+{"format": "spin_model/1", "name": "kagome_heisenberg", "energy_unit": "J",
+ "description": "Spin-1/2 Heisenberg antiferromagnet on the kagome lattice: H = J sum_<ij> S_i . S_j, nearest neighbours, J = 1; 2 x 2 cells of 3 sites (12 sites), periodic.",
+ "lattice": {"vectors": [[2.0, 0.0], [1.0, 1.7320508075688772]],
+             "basis": [{"pos": [0.0, 0.0], "S": 0.5}, {"pos": [1.0, 0.0], "S": 0.5}, {"pos": [0.5, 0.8660254037844386], "S": 0.5}]},
+ "cluster": {"L": [2, 2], "bc": "periodic"},
+ "bonds": {"nn": {"shell": 1}},
+ "terms": [{"on": "nn", "exchange": 1.0}],
+ "meta": {"params": {"J": 1.0}}}

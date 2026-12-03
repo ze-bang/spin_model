@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spin_model"
+version = "1.0.0"
+description = "One model file for spin codes (spin_model/1): lattice and explicit forms, model hash, checks, reference ED, classical limit, QMC sign certificate"
+requires-python = ">=3.10"
+dependencies = ["numpy", "scipy"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["spin_model*"]
+
+[tool.setuptools.package-data]
+spin_model = ["schema.json", "examples/*.json", "_build_info.json"]
+
+[tool.pytest.ini_options]
+markers = ["tier0: unit and spec tests"]

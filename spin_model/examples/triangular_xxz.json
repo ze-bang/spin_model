@@ -1,0 +1,7 @@
+{"format": "spin_model/1", "name": "triangular_xxz", "energy_unit": "J",
+ "description": "Spin-1/2 XXZ model on the triangular lattice: H = J sum_<ij> [S^x_i S^x_j + S^y_i S^y_j + Delta S^z_i S^z_j], nearest neighbours, J = 1, Delta = 0.5; 4 x 4 torus (primitive vectors a1 = (sqrt3/2, 1/2), a2 = (0, 1), nearest-neighbour distance 1).",
+ "lattice": {"vectors": [[0.8660254037844386, 0.5], [0.0, 1.0]], "basis": [{"pos": [0.0, 0.0], "S": 0.5}]},
+ "cluster": {"L": [4, 4], "bc": "periodic"},
+ "bonds": {"nn": {"shell": 1}},
+ "terms": [{"on": "nn", "exchange": [1.0, 1.0, 0.5]}],
+ "meta": {"params": {"J": 1.0, "Delta": 0.5}}}

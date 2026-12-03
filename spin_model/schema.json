@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "spin_model/1",
+  "title": "spin_model/1 model file (docs/spec.md)",
+  "type": "object",
+  "required": ["format"],
+  "properties": {
+    "format": {"const": "spin_model/1"},
+    "name": {"type": "string"},
+    "energy_unit": {"type": "string"},
+    "description": {"type": "string"},
+    "meta": {"type": "object"}
+  },
+  "oneOf": [
+    {"title": "explicit form",
+     "required": ["N", "terms"],
+     "properties": {
+       "format": true, "name": true, "energy_unit": true, "description": true, "meta": true,
+       "N": {"type": "integer", "minimum": 1},
+       "S": {"oneOf": [{"$ref": "#/$defs/spin"}, {"type": "array", "items": {"$ref": "#/$defs/spin"}}]},
+       "bc": {"enum": ["finite", "infinite"]},
+       "frames": {"type": "array", "items": {"$ref": "#/$defs/frame"}},
+       "terms": {"type": "array", "items": {"$ref": "#/$defs/explicit_term"}},
+       "constant": {"$ref": "#/$defs/coefficient"},
+       "geometry": {"type": "object"}
+     },
+     "additionalProperties": false},
+    {"title": "lattice form",
+     "required": ["lattice", "cluster", "terms"],
+     "properties": {
+       "format": true, "name": true, "energy_unit": true, "description": true, "meta": true,
+       "lattice": {
+         "type": "object", "required": ["vectors", "basis"], "additionalProperties": false,
+         "properties": {
+           "vectors": {"type": "array", "minItems": 1, "maxItems": 3,
+                       "items": {"type": "array", "items": {"type": "number"}}},
+           "basis": {"type": "array", "minItems": 1, "items": {
+             "type": "object", "required": ["pos"], "additionalProperties": false,
+             "properties": {"pos": {"type": "array", "items": {"type": "number"}},
+                            "S": {"$ref": "#/$defs/spin"}, "frame": {"$ref": "#/$defs/frame"},
+                            "label": {"type": ["string", "integer"]}}}},
+           "comment": {"type": "string"}}},
+       "cluster": {"oneOf": [
+         {"type": "object", "required": ["L"], "additionalProperties": false,
+          "properties": {"L": {"type": "array", "items": {"type": "integer", "minimum": 1}},
+                         "bc": {"oneOf": [{"$ref": "#/$defs/bc"}, {"type": "array", "items": {"$ref": "#/$defs/bc"}}]},
+                         "order": {"type": "array", "items": {"type": "integer"}},
+                         "allow_alias": {"type": "boolean"}, "comment": {"type": "string"}}},
+         {"type": "object", "required": ["supercell"], "additionalProperties": false,
+          "properties": {"supercell": {"type": "array", "items": {"type": "array", "items": {"type": "integer"}}},
+                         "bc": {"const": "periodic"}, "allow_alias": {"type": "boolean"},
+                         "comment": {"type": "string"}}}]},
+       "bonds": {"type": "object", "additionalProperties": {"oneOf": [
+         {"type": "object", "required": ["shell"], "properties": {"shell": {"type": "integer", "minimum": 1},
+                                                                   "comment": {"type": "string"}},
+          "additionalProperties": false},
+         {"type": "object", "required": ["pairs"], "additionalProperties": false,
+          "properties": {"comment": {"type": "string"}, "pairs": {"type": "array", "items": {
+            "type": "array", "prefixItems": [{"type": "integer"}, {"type": "integer"},
+                                             {"type": "array", "items": {"type": "integer"}}],
+            "minItems": 3, "maxItems": 3}}}}]}},
+       "plaquettes": {"type": "object", "additionalProperties": {"type": "array", "minItems": 2, "items": {
+         "type": "array", "prefixItems": [{"type": "integer"}, {"type": "array", "items": {"type": "integer"}}],
+         "minItems": 2, "maxItems": 2}}},
+       "terms": {"type": "array", "items": {"$ref": "#/$defs/lattice_term"}},
+       "constant": {"$ref": "#/$defs/coefficient"}
+     },
+     "additionalProperties": false}
+  ],
+  "$defs": {
+    "spin": {"oneOf": [{"type": "number", "exclusiveMinimum": 0}, {"type": "string", "pattern": "^[0-9]+(/2)?$"}]},
+    "coefficient": {"oneOf": [{"type": "number"},
+                              {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}]},
+    "op": {"enum": ["Sx", "Sy", "Sz", "Sp", "Sm", "Id"]},
+    "frame": {"oneOf": [
+      {"type": "array", "minItems": 3, "maxItems": 3,
+       "items": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3}},
+      {"type": "object", "required": ["z", "x"], "additionalProperties": false,
+       "properties": {"z": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+                      "x": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3}}}]},
+    "bc": {"enum": ["open", "periodic", "infinite"]},
+    "matrix3": {"oneOf": [
+      {"type": "number"},
+      {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+      {"type": "array", "minItems": 3, "maxItems": 3,
+       "items": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3}}]},
+    "factor": {"type": "array", "prefixItems": [{"$ref": "#/$defs/op"}, {"type": "integer", "minimum": 0}],
+               "minItems": 2, "maxItems": 2},
+    "term_body": {
+      "type": "object",
+      "properties": {
+        "c": {"$ref": "#/$defs/coefficient"},
+        "ops": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/factor"}},
+        "hc": {"type": "boolean"},
+        "exchange": {"$ref": "#/$defs/matrix3"},
+        "field": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+        "single_ion": {"$ref": "#/$defs/matrix3"},
+        "chirality": {"type": "number"},
+        "frame": {"enum": ["local", "global"]},
+        "comment": {"type": "string"}
+      },
+      "oneOf": [{"required": ["ops"]}, {"required": ["exchange"]}, {"required": ["field"]},
+                {"required": ["single_ion"]}, {"required": ["chirality"]}]
+    },
+    "explicit_term": {"allOf": [{"$ref": "#/$defs/term_body"}],
+                      "properties": {"sites": {"type": "array", "items": {"type": "integer", "minimum": 0}}}},
+    "lattice_term": {"allOf": [{"$ref": "#/$defs/term_body"}], "required": ["on"],
+                     "properties": {"on": {"type": "string"},
+                                    "basis": {"type": "array", "items": {"type": "integer", "minimum": 0}}}}
+  }
+}
