@@ -9,10 +9,10 @@ from __future__ import annotations
 import math
 
 import numpy as np
-import scipy.sparse as sp
-import scipy.sparse.linalg as sla
 
 from .core import Model, ModelError, spin_matrices
+
+# scipy is imported inside the functions that need it, so that the rest of spin_model runs on numpy alone
 
 MAX_STATES = 2_000_000
 DENSE_MAX = 3000
@@ -78,6 +78,7 @@ def basis(model: Model, twoSz=None, max_states=MAX_STATES) -> np.ndarray:
 def hamiltonian(model: Model, twoSz=None, states=None, max_states=MAX_STATES):
     """(H, states): sparse H on the sector (twoSz), the whole space (None), or a given sorted list of codes that the
     terms must map into itself. Real when every matrix element is real."""
+    import scipy.sparse as sp
     terms, const = model.canonical()
     if states is None:
         states = basis(model, twoSz, max_states)
@@ -142,6 +143,7 @@ def hamiltonian(model: Model, twoSz=None, states=None, max_states=MAX_STATES):
 
 def eigensystem(H, k=1, vectors=False, tol=1e-13):
     """The k lowest eigenvalues (and vectors) of a sparse Hermitian H: dense below DENSE_MAX states, else Lanczos."""
+    import scipy.sparse.linalg as sla
     n = H.shape[0]
     k = min(k, n)
     if n <= DENSE_MAX:

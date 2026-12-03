@@ -4,7 +4,8 @@ One model file for spin codes. A user describes a spin model once, as a `spin_mo
 (exact diagonalization, DMRG, quantum and classical Monte Carlo, NLCE, PEPS) reads that file. Each code refuses,
 with the reason, anything it cannot treat.
 
-This package is the reference reader. It is pure Python with numpy and scipy. It:
+This package is the reference reader. It is pure Python with numpy; scipy is needed only for the reference ED.
+It:
 - expands the lattice form (a unit cell, bonds, plaquettes and a cluster) into the explicit form;
 - computes the canonical form and the **model hash**;
 - checks indices, S and Hermiticity, and finds the conserved quantities;
